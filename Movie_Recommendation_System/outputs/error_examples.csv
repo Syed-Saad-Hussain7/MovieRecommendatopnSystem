@@ -1,0 +1,11 @@
+user,movie,actual,predicted,user_mean,user_ratings,movie_ratings,neighbours_that_rated
+482,Fanny and Alexander (Fanny och Alexander) (1982),0.5,5.0,3.43,96,1,1
+382,Troll 2 (1990),0.5,5.0,3.55,236,2,2
+320,Titanic (1953),0.5,5.0,3.63,15,3,3
+395,Lassie (1994),1.0,5.0,3.0,47,1,1
+517,Emma (2009),0.5,4.5,2.35,308,1,1
+83,"Grand Day Out with Wallace and Gromit, A (1989)",0.5,4.36,3.38,94,24,24
+210,Pulp Fiction (1994),0.5,4.34,4.12,102,256,256
+3,My Fair Lady (1964),0.5,4.34,2.58,31,28,28
+580,Casablanca (1942),0.5,4.3,3.48,338,83,83
+153,Fight Club (1999),0.5,4.25,2.2,148,173,173

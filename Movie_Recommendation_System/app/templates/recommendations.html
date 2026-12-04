@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Personalised Top-N - MASH{% endblock %}
+{% block content %}
+<h1>⭐ Personalised Top-N Recommendations</h1>
+<form method="GET">
+    <label>User: </label>
+    <select name="user_id">
+        {% for uid in user_ids %}<option value="{{ uid }}" {% if uid == selected_user %}selected{% endif %}>User {{ uid }}</option>{% endfor %}
+    </select>
+    <label> How many: </label>
+    <input type="number" name="n" value="{{ n }}" min="1" max="20" style="width:70px">
+    <button type="submit">Recommend</button>
+</form>
+<div class="note">User-based collaborative filtering: this user has rated {{ rated }} films. Films are scored by the {{ k }} most similar users (cosine similarity); a film needs at least {{ min_support }} of them to have rated it. Already-rated films are never recommended.</div>
+{% if recs %}
+<table>
+<tr><th>#</th><th>Movie</th><th>Genres</th><th>Predicted rating</th><th>Neighbours</th><th>Why</th></tr>
+{% for r in recs %}
+<tr><td>{{ loop.index }}</td><td>{{ r.title }}</td><td>{{ r.genres }}</td><td>{{ "%.2f"|format(r.predicted_rating) }}</td><td>{{ r.neighbours }}</td><td>{{ r.reason }}</td></tr>
+{% endfor %}
+</table>
+{% else %}<p>No film met the minimum-support rule for this user.</p>{% endif %}
+{% endblock %}

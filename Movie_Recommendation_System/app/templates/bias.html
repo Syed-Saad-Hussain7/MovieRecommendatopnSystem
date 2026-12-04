@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+{% block title %}Rating Bias - MASH{% endblock %}
+{% block content %}
+
+<h1>📊 Rating Bias Analysis</h1>
+
+<div class="card">
+    <h2>Overall Average Rating: {{ overall_average }}</h2>
+    <p>This is the average rating across the complete dataset.</p>
+</div>
+
+<h2>Rating Distribution</h2>
+<table>
+<tr>
+    <th>Rating</th>
+    <th>Number of Ratings</th>
+</tr>
+{% for item in rating_distribution %}
+<tr>
+    <td>{{ item.rating }}</td>
+    <td>{{ item.total }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Most Generous and Most Strict Raters (10 each)</h2>
+<p>Positive difference means a user rates above the overall average. Negative means below it.</p>
+
+<table>
+<tr>
+    <th>User ID</th>
+    <th>Average Rating</th>
+    <th>Total Ratings</th>
+    <th>Difference</th>
+</tr>
+{% for user in user_bias %}
+<tr>
+    <td>{{ user.userId }}</td>
+    <td>{{ "%.2f"|format(user.average_rating) }}</td>
+    <td>{{ user.total_ratings }}</td>
+    <td>{{ user.difference }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

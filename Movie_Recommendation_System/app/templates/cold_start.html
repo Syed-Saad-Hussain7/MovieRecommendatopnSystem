@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Cold Start - MASH{% endblock %}
+{% block content %}
+<h1>🆕 Cold-Start Demonstration</h1>
+<div class="note">Cold start = no history to learn from. Collaborative filtering cannot score a user or film that nobody has rated, so the system needs a fallback.</div>
+
+<h2>A. New user with no ratings: pick favourite genres</h2>
+<form method="GET">
+    {% for g in genres %}<label style="display:inline-block;margin:4px 10px 4px 0"><input type="checkbox" name="genre" value="{{ g }}" {% if g in chosen %}checked{% endif %}> {{ g }}</label>{% endfor %}
+    <br><button type="submit">Recommend</button>
+</form>
+{% if new_user %}
+<table><tr><th>Movie</th><th>Genres</th><th>Weighted rating</th><th>Reason</th></tr>
+{% for r in new_user %}<tr><td>{{ r.title }}</td><td>{{ r.genres }}</td><td>{{ r.score }}</td><td>{{ r.reason }}</td></tr>{% endfor %}</table>
+{% endif %}
+
+<h2>B. New user who rates a few popular films</h2>
+<form method="GET">
+    {% for mid, title in starter.items() %}
+    <div>{{ title }}:
+        <select name="r{{ mid }}">
+            <option value="">not seen</option>
+            {% for s in [1,2,3,4,5] %}<option value="{{ s }}" {% if given.get(mid) == s %}selected{% endif %}>{{ s }} ★</option>{% endfor %}
+        </select>
+    </div>
+    {% endfor %}
+    <button type="submit">Recommend from my ratings</button>
+</form>
+{% if fold_in %}
+<table><tr><th>Movie</th><th>Predicted rating</th><th>Neighbours</th></tr>
+{% for r in fold_in %}<tr><td>{{ r.title }}</td><td>{{ "%.2f"|format(r.predicted_rating) }}</td><td>{{ r.neighbours }}</td></tr>{% endfor %}</table>
+{% elif given %}<p>Not enough similar users rated the same films yet.</p>{% endif %}
+
+<h2>C. New movie with no ratings: describe it by genre</h2>
+<form method="GET">
+    {% for g in genres %}<label style="display:inline-block;margin:4px 10px 4px 0"><input type="checkbox" name="mgenre" value="{{ g }}" {% if g in movie_genres %}checked{% endif %}> {{ g }}</label>{% endfor %}
+    <br><button type="submit">Find similar films</button>
+</form>
+{% if similar %}
+<div class="note">Estimated rating before any user rates it: about {{ "%.2f"|format(estimate) }} (average weighted rating of the most similar genre sets). This is a rough guess, not a prediction from user behaviour.</div>
+<table><tr><th>Similar film</th><th>Genres</th><th>Genre similarity</th><th>Ratings</th></tr>
+{% for r in similar %}<tr><td>{{ r.title }}</td><td>{{ r.genres }}</td><td>{{ r.similarity }}</td><td>{{ r.ratings }}</td></tr>{% endfor %}</table>
+{% endif %}
+{% endblock %}

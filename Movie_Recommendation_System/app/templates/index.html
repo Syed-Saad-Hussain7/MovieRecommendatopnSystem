@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}MASH - Movie Recommendation System{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1>MASH <span style="color:white">- Discover Movies You'll Love</span></h1>
+    <p>Explore movie ratings, popularity and rating bias, mine user preferences, and get collaborative-filtering recommendations with a reason for every film. Prototype built on MovieLens Latest Small for the Data Mining course.</p>
+    <a href="/dashboard" class="btn">Go to Dashboard →</a>
+    <a href="/recommendations" class="btn">See Recommendations →</a>
+</div>
+
+<h2>Project Features</h2>
+<div class="grid2">
+    <div class="card"><h3>⭐ Personalised Recommendations</h3><p>Top-N films for a chosen user from the ratings of similar users (user-based collaborative filtering), with predicted rating and reason.</p><a href="/recommendations">Open →</a></div>
+    <div class="card"><h3>👤 User Preferences</h3><p>Favourite genres (with a minimum number of rated films) and top-rated films of each user.</p><a href="/preferences">Open →</a></div>
+    <div class="card"><h3>🔥 Popularity Analysis</h3><p>The most popular movies by number of ratings.</p><a href="/popularity">Open →</a></div>
+    <div class="card"><h3>📊 Rating Bias Analysis</h3><p>How far the most generous and the strictest users are from the overall average rating.</p><a href="/bias">Open →</a></div>
+    <div class="card"><h3>⚖️ Method Comparison</h3><p>Popularity versus weighted rating versus collaborative filtering, with offline evaluation results.</p><a href="/compare">Open →</a></div>
+    <div class="card"><h3>🆕 Cold Start</h3><p>Fallbacks for new users and new movies.</p><a href="/cold-start">Open →</a></div>
+</div>
+<p style="margin-top:30px;color:#aaa">MASH | Data Mining University Project</p>
+{% endblock %}

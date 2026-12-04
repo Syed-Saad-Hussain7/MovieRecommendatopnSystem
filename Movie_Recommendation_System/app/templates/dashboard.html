@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - MASH{% endblock %}
+{% block content %}
+<h1>MASH Dashboard</h1>
+<p>Movie Recommendation, Rating Bias &amp; User Preference Mining System (MovieLens Latest Small).</p>
+
+<div class="grid2">
+    <div class="card"><h3>Total Movies</h3><div class="stat">{{ total_movies }}</div></div>
+    <div class="card"><h3>Total Users</h3><div class="stat">{{ total_users }}</div></div>
+    <div class="card"><h3>Total Ratings</h3><div class="stat">{{ total_ratings }}</div></div>
+    <div class="card"><h3>Average Rating</h3><div class="stat">{{ average_rating }}</div></div>
+</div>
+
+<h2>Data Analytics Overview</h2>
+<div class="grid2">
+    <div class="card">
+        <h3>Ratings per Genre (top 10)</h3>
+        <div class="chartbox"><canvas id="genreChart"
+            data-labels='{{ genre_labels | tojson | forceescape }}'
+            data-values='{{ genre_values | tojson | forceescape }}'></canvas></div>
+    </div>
+    <div class="card">
+        <h3>Rating Distribution</h3>
+        <div class="chartbox"><canvas id="ratingChart"
+            data-labels='{{ rating_labels | tojson | forceescape }}'
+            data-values='{{ rating_values | tojson | forceescape }}'></canvas></div>
+    </div>
+</div>
+
+<h2>Explore MASH</h2>
+<div class="grid2">
+    <div class="card"><h3>🔎 Dataset Explorer</h3><p>Search movies, filter by genre and minimum ratings.</p><a href="/explorer">Open →</a></div>
+    <div class="card"><h3>👤 User/Genre Insights</h3><p>Favourite genres and top films of any user.</p><a href="/preferences">Open →</a></div>
+    <div class="card"><h3>⚙️ Recommendation Engine</h3><p>How collaborative filtering finds similar users.</p><a href="/engine">Open →</a></div>
+    <div class="card"><h3>⭐ Personalised Top-N</h3><p>Ten recommendations with a reason for each.</p><a href="/recommendations">Open →</a></div>
+    <div class="card"><h3>⚖️ Compare Methods</h3><p>Popularity, weighted rating and collaborative filtering side by side.</p><a href="/compare">Open →</a></div>
+    <div class="card"><h3>🆕 Cold Start</h3><p>What happens for a new user or a new movie?</p><a href="/cold-start">Open →</a></div>
+    <div class="card"><h3>👍 Feedback Mock-up</h3><p>Like, dislike and rate recommendations (prototype).</p><a href="/feedback">Open →</a></div>
+    <div class="card"><h3>📊 Popularity and Rating Bias</h3><p>Most-rated films and generous versus strict raters.</p><a href="/popularity">Popularity →</a> &nbsp; <a href="/bias">Rating Bias →</a></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='chart.umd.js') }}"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Read actual data from HTML
+    const genreCanvas = document.getElementById("genreChart");
+    const ratingCanvas = document.getElementById("ratingChart");
+
+    const genreLabels = JSON.parse(genreCanvas.dataset.labels);
+    const genreValues = JSON.parse(genreCanvas.dataset.values);
+
+    const ratingLabels = JSON.parse(ratingCanvas.dataset.labels);
+    const ratingValues = JSON.parse(ratingCanvas.dataset.values);
+
+    // Genre Popularity Chart
+    new Chart(genreCanvas, {
+        type: "bar",
+
+        data: {
+            labels: genreLabels,
+            datasets: [{
+                label: "Number of Ratings",
+                data: genreValues,
+                backgroundColor: "#38bdf8",
+                borderRadius: 5
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "white"
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    ticks: {
+                        color: "white"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "white"
+                    }
+                }
+            }
+        }
+    });
+
+    // Rating Distribution Chart
+    new Chart(ratingCanvas, {
+        type: "doughnut",
+
+        data: {
+            labels: ratingLabels,
+            datasets: [{
+                label: "Number of Ratings",
+                data: ratingValues,
+
+                backgroundColor: [
+                    "#38bdf8",
+                    "#818cf8",
+                    "#f5c518",
+                    "#34d399",
+                    "#fb7185",
+                    "#a78bfa",
+                    "#f97316",
+                    "#2dd4bf",
+                    "#e879f9"
+                ],
+
+                borderWidth: 1,
+                borderColor: "#17243a"
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        color: "white"
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+{% endblock %}

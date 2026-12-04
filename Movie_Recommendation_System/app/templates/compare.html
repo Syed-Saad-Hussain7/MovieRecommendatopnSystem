@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Method Comparison - MASH{% endblock %}
+{% block content %}
+<h1>⚖️ Method Comparison</h1>
+<form method="GET">
+    <label>User: </label>
+    <select name="user_id">
+        {% for uid in user_ids %}<option value="{{ uid }}" {% if uid == selected_user %}selected{% endif %}>User {{ uid }}</option>{% endfor %}
+    </select>
+    <button type="submit">Compare</button>
+</form>
+<div class="cols">
+    <div><h2>Popularity (rating count)</h2>
+    <table>{% for r in pop %}<tr><td>{{ r.title }}</td><td>{{ r.value|int }}</td></tr>{% endfor %}</table></div>
+    <div><h2>Weighted rating</h2>
+    <table>{% for r in wr %}<tr><td>{{ r.title }}</td><td>{{ "%.2f"|format(r.value) }}</td></tr>{% endfor %}</table></div>
+    <div><h2>Collaborative filtering</h2>
+    <table>{% for r in cf %}<tr><td>{{ r.title }}</td><td>{{ "%.2f"|format(r.predicted_rating) }}</td></tr>{% endfor %}</table></div>
+</div>
+<div class="note">Overlap of the three top-10 lists for User {{ selected_user }}: popularity ∩ CF = {{ overlap.pop_cf }}, weighted rating ∩ CF = {{ overlap.wr_cf }}, popularity ∩ weighted rating = {{ overlap.pop_wr }}. Fewer shared films mean the lists differ more.</div>
+
+{% if ev %}
+<h2>Offline evaluation (training-only models, 80/20 split, mean over 5 seeds)</h2>
+<p>Produced by <code>evaluation/evaluate.py</code>. Prototype results only; see the proposal for caveats.</p>
+<h3>Rating prediction (same scorable test ratings)</h3>
+<table>
+<tr><th>Method</th><th>MAE</th><th>RMSE</th></tr>
+{% for key, label in [("global","Global mean (constant)"),("user_mean","User mean"),("item_mean","Item mean (popularity-style)"),("cf_all","User-based CF, all neighbours"),("cf_k50","User-based CF, 50 neighbours")] %}
+<tr><td>{{ label }}</td><td>{{ "%.4f"|format(ev.rating_prediction[key].MAE.mean) }} ± {{ "%.4f"|format(ev.rating_prediction[key].MAE.std) }}</td><td>{{ "%.4f"|format(ev.rating_prediction[key].RMSE.mean) }} ± {{ "%.4f"|format(ev.rating_prediction[key].RMSE.std) }}</td></tr>
+{% endfor %}
+</table>
+<h3>Top-10 over the whole unseen catalogue</h3>
+<table>
+<tr><th>Method</th><th>Precision@10</th><th>Recall@10</th><th>Catalogue coverage</th><th>Share from long tail</th></tr>
+{% for key, label in [("popularity","Popularity (count)"),("weighted_rating","Weighted rating"),("user_cf","User-based CF"),("random","Random")] %}
+<tr><td>{{ label }}</td><td>{{ "%.3f"|format(ev.catalogue[key]["P@10"].mean) }}</td><td>{{ "%.3f"|format(ev.catalogue[key]["R@10"].mean) }}</td><td>{{ "%.1f"|format(100*ev.catalogue[key].catalogue_coverage.mean) }}%</td><td>{{ "%.1f"|format(100*ev.catalogue[key].tail_share.mean) }}%</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<div class="note">No evaluation file found. Run <code>python evaluation/evaluate.py</code> from the project folder to create it.</div>
+{% endif %}
+{% endblock %}

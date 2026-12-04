@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Recommendation Engine - MASH{% endblock %}
+{% block content %}
+<h1>⚙️ Recommendation Engine</h1>
+<div class="card">
+    <h2>User-based collaborative filtering</h2>
+    <p>Model fitted on {{ n_users }} users × {{ n_items }} rated movies ({{ sparsity }}% of user–movie pairs are empty). Similarity is cosine similarity of rating rows (missing = 0). Prediction for a film = similarity-weighted average rating of the {{ k }} most similar users who rated it (at least {{ min_support }} required).</p>
+    <p>Prototype limits: ratings are not mean-centred, and k and the support threshold are fixed, not tuned yet.</p>
+</div>
+<form method="GET">
+    <label>Show nearest neighbours of: </label>
+    <select name="user_id">
+        {% for uid in user_ids %}<option value="{{ uid }}" {% if uid == selected_user %}selected{% endif %}>User {{ uid }}</option>{% endfor %}
+    </select>
+    <button type="submit">Show</button>
+</form>
+<table>
+<tr><th>Neighbour</th><th>Cosine similarity</th><th>Ratings given</th></tr>
+{% for n in neighbours %}<tr><td>User {{ n.user }}</td><td>{{ n.similarity }}</td><td>{{ n.ratings }}</td></tr>{% endfor %}
+</table>
+<p><a href="/recommendations?user_id={{ selected_user }}">See User {{ selected_user }}'s Top-N list →</a></p>
+{% endblock %}

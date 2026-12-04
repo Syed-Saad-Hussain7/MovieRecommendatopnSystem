@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}MASH{% endblock %}</title>
+    <style>
+        body {
+            background: #101018;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        h1, h2 { color: #f5c518; }
+        a { color: #f5c518; text-decoration: none; }
+        nav { margin-bottom: 30px; }
+        nav a {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 14px;
+            background: #252536;
+            border-radius: 7px;
+        }
+        .card {
+            background: #20202e;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #20202e;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #444;
+            text-align: left;
+        }
+        th { color: #f5c518; }
+        select, button {
+            padding: 10px;
+            border-radius: 6px;
+        }
+        .note { background:#2b2b1a; border-left:4px solid #f5c518; padding:10px 14px; margin:14px 0; border-radius:6px; }
+        .cols { display:flex; gap:16px; flex-wrap:wrap; }
+        .cols > div { flex:1; min-width:300px; }
+        input[type=text], input[type=number] { padding:10px; border-radius:6px; }
+        .stat { font-size: 30px; color: #f5c518; margin: 4px 0; }
+        .grid2 { display:flex; flex-wrap:wrap; gap:16px; } .grid2 > div { flex:1 1 340px; min-width:0; }
+        .chartbox { position:relative; height:320px; }
+        .btn { display:inline-block; padding:10px 16px; background:#f5c518; color:#101018; border-radius:7px; font-weight:bold; margin:6px 8px 6px 0; }
+        .hero { padding:30px 0 10px; } .hero h1 { font-size:40px; margin:0 0 10px; }
+        .bar {
+            background: #f5c518;
+            height: 12px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/explorer">Dataset Explorer</a>
+    <a href="/preferences">User/Genre Insights</a>
+    <a href="/engine">Engine</a>
+    <a href="/recommendations">Top-N</a>
+    <a href="/compare">Compare Methods</a>
+    <a href="/cold-start">Cold Start</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/popularity">Popularity</a>
+    <a href="/bias">Rating Bias</a>
+    <a href="/about">About</a>
+</nav>
+
+{% if warning %}<div class="note">⚠️ {{ warning }}</div>{% endif %}
+
+{% block content %}{% endblock %}
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

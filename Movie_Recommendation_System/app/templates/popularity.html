@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block title %}Popularity Analysis - MASH{% endblock %}
+{% block content %}
+
+<h1>🔥 Movie Popularity Analysis</h1>
+<p>Top 20 movies ranked by number of ratings.</p>
+
+<table>
+<tr>
+    <th>Movie</th>
+    <th>Genres</th>
+    <th>Total Ratings</th>
+    <th>Average Rating</th>
+</tr>
+{% for movie in movies %}
+<tr>
+    <td>{{ movie.title }}</td>
+    <td>{{ movie.genres }}</td>
+    <td>{{ movie.total_ratings }}</td>
+    <td>{{ "%.2f"|format(movie.average_rating) }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

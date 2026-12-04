@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dataset Explorer - MASH{% endblock %}
+{% block content %}
+<h1>🔎 Dataset Explorer</h1>
+<div class="cols">
+    <div class="card"><h2>{{ n_movies }}</h2>movies</div>
+    <div class="card"><h2>{{ n_users }}</h2>users (anonymous IDs)</div>
+    <div class="card"><h2>{{ n_ratings }}</h2>ratings</div>
+    <div class="card"><h2>{{ sparsity }}%</h2>user–movie pairs unrated</div>
+</div>
+<form method="GET">
+    <input type="text" name="q" value="{{ q }}" placeholder="Title contains…">
+    <select name="genre"><option value="">All genres</option>{% for g in genres %}<option value="{{ g }}" {% if g == genre %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+    <label>Min ratings:</label> <input type="number" name="min_ratings" value="{{ min_ratings }}" min="0" style="width:80px">
+    <button type="submit">Filter</button>
+</form>
+<p>{{ matched }} movies match; showing the 50 most rated.</p>
+<table>
+<tr><th>Movie</th><th>Genres</th><th>Ratings</th><th>Average</th></tr>
+{% for r in rows %}<tr><td>{{ r.title }}</td><td>{{ r.genres }}</td><td>{{ r.total_ratings|int }}</td><td>{% if r.average_rating == r.average_rating %}{{ "%.2f"|format(r.average_rating) }}{% else %}–{% endif %}</td></tr>{% endfor %}
+</table>
+{% endblock %}

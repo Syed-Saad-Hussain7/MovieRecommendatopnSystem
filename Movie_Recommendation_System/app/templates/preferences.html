@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+{% block title %}User Preferences - MASH{% endblock %}
+{% block content %}
+
+<h1>👤 User Preference Mining</h1>
+
+<form method="GET">
+    <label>Select User ID: </label>
+    <select name="user_id">
+        {% for uid in user_ids %}
+        <option value="{{ uid }}"
+        {% if uid == selected_user %}selected{% endif %}>
+            User {{ uid }}
+        </option>
+        {% endfor %}
+    </select>
+    <label> Minimum movies per genre: </label>
+    <input type="number" name="min_count" value="{{ min_count }}" min="1" max="20" style="width:70px">
+    <button type="submit">Analyze</button>
+</form>
+
+<h2>Favourite Genres</h2>
+<p>Genres with fewer than {{ min_count }} rated movies are hidden so one lucky 5-star rating cannot become a "favourite".</p>
+<table>
+<tr>
+    <th>Genre</th>
+    <th>Average Rating</th>
+    <th>Movies Rated</th>
+</tr>
+{% for genre in genre_preferences %}
+<tr>
+    <td>{{ genre.genres }}</td>
+    <td>{{ "%.2f"|format(genre.average_rating) }}</td>
+    <td>{{ genre.movies_rated }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Highest Rated Movies by This User</h2>
+<table>
+<tr>
+    <th>Movie</th>
+    <th>Genres</th>
+    <th>User Rating</th>
+</tr>
+{% for movie in user_movies %}
+<tr>
+    <td>{{ movie.title }}</td>
+    <td>{{ movie.genres }}</td>
+    <td>{{ movie.rating }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
